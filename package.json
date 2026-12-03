@@ -4,6 +4,24 @@
   "description": "Synthetic (synthetic.new) web search provider for OpenCode's built-in websearch tool. Reuses the API key already connected for the synthetic LLM provider.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hubjeune/opencode-synthetic-search.git"
+  },
+  "homepage": "https://github.com/hubjeune/opencode-synthetic-search#readme",
+  "bugs": {
+    "url": "https://github.com/hubjeune/opencode-synthetic-search/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "synthetic",
+    "websearch",
+    "search"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./dist/index.js"
   },
@@ -12,10 +30,13 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.4.4"
   },
   "devDependencies": {
-    "@opencode/plugin": "^2.4.4",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0"
   }

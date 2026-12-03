@@ -10,26 +10,24 @@ variable is needed.
 
 ## Install
 
+```sh
+opencode plugin add opencode-synthetic-search@latest
+```
+
+Select Synthetic as the web search provider in `opencode.json(c)`:
+
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/absolute/path/to/opencode-synthetic-search"],
   "websearch": {
     "provider": "synthetic"
   }
 }
 ```
 
-Build once:
-
-```sh
-bun install
-bun run build
-```
-
-OpenCode picks the plugin up on the next config reload (or
-`opencode service restart`). The `synthetic` provider also joins the pool
-when `websearch.provider` is `"random"`.
+To configure the plugin manually instead, add `"opencode-synthetic-search@latest"`
+to the `plugins` array. The `synthetic` provider also joins the pool when
+`websearch.provider` is `"random"`.
 
 ## API key resolution
 
@@ -47,7 +45,7 @@ Checked in order, on every search:
 {
   "plugins": [
     {
-      "package": "/absolute/path/to/opencode-synthetic-search",
+      "package": "opencode-synthetic-search@latest",
       "options": {
         "apiKey": "syn_...",
         "endpoint": "https://api.synthetic.new/v2/search",

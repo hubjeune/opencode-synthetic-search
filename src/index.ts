@@ -5,7 +5,7 @@ import { isRecord, nonEmpty, resolveApiKey, type Options } from "./credential.js
 const DEFAULT_ENDPOINT = "https://api.synthetic.new/v2/search"
 const DEFAULT_TIMEOUT_MS = 15_000
 const PROVIDER_ID = "synthetic"
-const PROVIDER_NAME = "Synthetic"
+const PROVIDER_NAME = "Synthetic Web Search"
 const MAX_QUERY_LENGTH = 400
 
 interface SyntheticResult {
